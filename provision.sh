@@ -124,4 +124,8 @@ if ! grep -q "root \"hello#index\"" "${APP_DIR}/config/routes.rb"; then
   perl -0pi -e 's/(Rails\.application\.routes\.draw do\n)/$1  root "hello#index"\n/' "${APP_DIR}/config/routes.rb"
 fi
 
+if ! grep -q 'config.hosts << "app"' "${APP_DIR}/config/environments/development.rb"; then
+  perl -0pi -e 's/(config\.action_controller\.raise_on_missing_callback_actions = true\n)/$1\n  # Allow Prometheus to scrape via the Docker service name.\n  config.hosts << "app"\n  config.hosts << "app:3000"\n/' "${APP_DIR}/config/environments/development.rb"
+fi
+
 echo "Provisioning complete."

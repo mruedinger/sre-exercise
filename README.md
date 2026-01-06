@@ -105,3 +105,22 @@ Prometheus/Grafana:
 ## AI usage
 
 I used Codex (GPT-5) to scaffold the provisioning script, Docker Compose stack, Prometheus/Grafana configs, and the documentation. I reviewed and adjusted the generated files for correctness and simplicity.
+
+## Validation script
+
+Run the validation script to verify endpoints, metrics, Prometheus targets, and basic error handling:
+
+```bash
+scripts/validate.sh
+```
+
+Optional overrides:
+
+```bash
+LOAD_SECONDS=60 scripts/validate.sh
+APP_URL=http://localhost:3000 PROM_URL=http://localhost:9090 scripts/validate.sh
+```
+
+## Collaboration summary
+
+We iterated through scrape and query issues (Rails host authorization, curl URL globbing, and Prometheus query timing), rebuilt the app when configuration changes required it, and added a reusable validation script to verify endpoints, metrics, and alerting. The README and provisioning script were updated so future runs follow the same working setup.
