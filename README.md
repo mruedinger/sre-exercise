@@ -15,6 +15,12 @@ This repo provisions a minimal "Hello World" Rails app backed by PostgreSQL and 
 ./provision.sh
 ```
 
+To re-provision, remove the app or use:
+
+```bash
+./provision.sh --force
+```
+
 2) Build and run the stack:
 
 ```bash
